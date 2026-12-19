@@ -1,0 +1,6 @@
+{
+  "name": "FRIGL",
+  "description": "Your AI. Your Roblox Studio. One connection. Local companion, AI adapters, and Luau Studio plugin for connecting installed AI applications to Roblox Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

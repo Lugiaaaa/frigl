@@ -1,0 +1,1167 @@
+# BUILD FRIGL — THE UNIVERSAL AI CONNECTION FOR ROBLOX STUDIO
+
+You are building a complete, professional software product called **FRIGL**.
+
+Do not build a generic AI chatbot. Do not build a mockup. Do not build a landing page with fake functionality.
+
+Build a real, functional Roblox Studio integration platform that makes connecting existing AI applications to Roblox Studio incredibly simple.
+
+The entire product must be designed around one central experience:
+
+**DOWNLOAD → INSTALL → DETECT → SELECT AI → CONNECT → BOOOOOOM.**
+
+Users should not need API keys, manually written JSON, terminal commands, environment variables, or complicated MCP configuration.
+
+The product should automate as much of the setup as technically possible.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+Product name: **FRIGL**
+
+Product category: Roblox Studio AI integration and development platform.
+
+Tagline:
+
+**Your AI. Your Roblox Studio. One connection.**
+
+FRIGL allows users to connect supported AI applications already installed on their computers to their currently running Roblox Studio environment.
+
+The user chooses an AI application they already have, and FRIGL handles the connection setup.
+
+The user continues using their existing AI application and its existing account or subscription.
+
+FRIGL does not require users to purchase API credits or enter API keys.
+
+## Brand personality
+
+FRIGL should feel:
+
+- Premium.
+- Modern.
+- Technical.
+- Minimal.
+- Powerful.
+- Reliable.
+- Developer-focused.
+- Easy for beginners.
+
+Avoid childish Roblox aesthetics.
+
+Do not make the product look like a generic AI-generated SaaS template.
+
+## Visual identity
+
+Use a sophisticated dark interface.
+
+Suggested palette:
+- Background: near-black and deep charcoal.
+- Primary accent: electric blue.
+- Secondary accent: violet.
+- Highlight: subtle cyan.
+- Text: white and cool gray.
+- Borders: subtle dark gray.
+
+Use:
+- Carefully designed typography.
+- Subtle gradients.
+- Restrained glow effects.
+- Smooth transitions.
+- Clean spacing.
+- Consistent component styling.
+- Professional status indicators.
+
+Avoid:
+- Excessive glassmorphism.
+- Giant glowing gradients.
+- Random decorative icons.
+- Excessive rounded cards.
+- Generic AI illustrations.
+- Unnecessary animations.
+- Emoji-based interface icons.
+
+The interface should look like a serious developer product.
+
+---
+
+# 2. PRODUCT VISION
+
+FRIGL has two main components:
+
+1. A website.
+2. A local desktop companion and Roblox Studio plugin.
+
+The website is primarily a download and installation portal.
+
+The actual integration happens locally between:
+
+- The Roblox Studio plugin.
+- The FRIGL local companion.
+- The selected AI application.
+
+Architecture:
+
+AI APPLICATION
+       |
+       | Supported integration protocol
+       |
+FRIGL LOCAL COMPANION
+       |
+       | Secure localhost communication
+       |
+FRIGL ROBLOX STUDIO PLUGIN
+       |
+       |
+CURRENT ROBLOX STUDIO PROJECT
+
+The local companion should expose Roblox Studio tools to supported AI clients using the appropriate integration protocol, such as MCP where supported.
+
+Do not assume that every installed AI application supports MCP or external tools.
+
+Implement an adapter-based architecture so additional AI applications can be supported later.
+
+---
+
+# 3. THE WEBSITE
+
+Build the complete FRIGL website.
+
+The website should be simple and focused.
+
+It should communicate what FRIGL does immediately.
+
+## Homepage
+
+Hero section:
+
+FRIGL
+
+**Connect your AI to Roblox Studio.**
+
+Give your favorite AI direct access to your Roblox Studio development environment.
+
+Inspect projects, build systems, create interfaces, edit scripts, debug errors, and manage game files through your existing AI application.
+
+Primary button:
+
+**Download FRIGL**
+
+Secondary button:
+
+**How it works**
+
+Below the hero, include:
+
+### How it works
+
+STEP 01 — DOWNLOAD
+
+Download the FRIGL installer.
+
+STEP 02 — INSTALL
+
+Install the local companion and Roblox Studio plugin.
+
+STEP 03 — CHOOSE YOUR AI
+
+FRIGL automatically detects supported AI applications.
+
+STEP 04 — CONNECT
+
+Select your AI and complete automatic setup.
+
+STEP 05 — BUILD
+
+Open your AI application and start working with your Roblox Studio project.
+
+## Feature sections
+
+### Your AI, connected to Studio
+
+Use supported AI applications you already have installed.
+
+### Understand your entire game
+
+Allow AI to inspect the currently open Roblox Studio project and understand its structure.
+
+### Build directly in Studio
+
+Create scripts, interfaces, objects, and gameplay systems.
+
+### Automatic setup
+
+Avoid manually configuring MCP servers, editing configuration files, or entering terminal commands.
+
+### You stay in control
+
+Important and destructive actions require user approval.
+
+## Download section
+
+Create a prominent download area.
+
+The download package should contain:
+
+- FRIGL local companion installer.
+- Roblox Studio plugin installation package.
+- Necessary integration components.
+- Installation instructions.
+- Uninstaller.
+
+If the components must be distributed separately, explain this clearly and provide separate download buttons.
+
+Do not create fake download buttons.
+
+If actual installer binaries are not yet available, implement a clearly marked development download state rather than pretending the installer exists.
+
+## Website pages
+
+Create:
+
+- Home.
+- How It Works.
+- Features.
+- Download.
+- Documentation.
+- Troubleshooting.
+- Privacy.
+- Terms.
+
+Make the website responsive.
+
+Desktop is the primary target, but mobile should work properly.
+
+---
+
+# 4. FRIGL LOCAL COMPANION
+
+This is the most important technical component.
+
+Build a lightweight local desktop application that runs on the user's computer.
+
+Its responsibilities:
+
+1. Detect supported installed AI applications.
+2. Detect Roblox Studio.
+3. Manage AI integration adapters.
+4. Register supported integrations automatically.
+5. Start and manage the local communication server.
+6. Communicate securely with the Roblox Studio plugin.
+7. Display connection status.
+8. Handle diagnostics.
+9. Manage permissions.
+10. Provide a simple settings interface.
+
+The companion should be designed to run in the background.
+
+It should not consume excessive RAM or CPU.
+
+## AI application detection
+
+FRIGL should detect supported AI applications installed on the user's computer.
+
+Initially investigate and implement adapters for:
+
+- Claude Desktop.
+- ChatGPT Desktop, where a supported integration method exists.
+- OpenCode.
+- Cursor.
+- Windsurf.
+- Other applications with documented MCP client support.
+
+Detection should use appropriate operating-system methods, such as:
+
+- Known installation directories.
+- Application registration information.
+- Executable discovery.
+- Supported application configuration locations.
+
+Do not assume that detecting an executable means the application supports external tools.
+
+Each detected application must have an integration capability status.
+
+Use these statuses:
+
+- Installed and supported.
+- Installed but unsupported.
+- Installed, integration not configured.
+- Connected.
+- Not installed.
+- Connection error.
+
+For every unsupported application, explain why it cannot currently connect.
+
+Never falsely label an application as connected.
+
+## Automatic configuration
+
+When a user selects a supported AI application:
+
+1. Identify its integration method.
+2. Locate its supported configuration mechanism.
+3. Create or update the required integration configuration automatically.
+4. Preserve existing user settings.
+5. Avoid overwriting unrelated MCP servers.
+6. Validate the configuration.
+7. Restart or refresh the AI client when necessary.
+8. Verify that the FRIGL tools are actually available.
+
+The user should not need to manually copy JSON.
+
+Never silently overwrite existing configuration.
+
+Create backups before changing configuration files.
+
+If an application requires a restart, explain this clearly and provide a restart button where possible.
+
+Do not ask users for API keys.
+
+Do not extract, copy, or inspect private authentication tokens from AI applications.
+
+FRIGL should use the existing authenticated AI application through its supported integration mechanism.
+
+If a client does not provide a supported way to use its existing account with external tools, clearly explain the limitation instead of inventing a workaround.
+
+---
+
+# 5. AI SELECTION INTERFACE
+
+Create a beautiful AI selection interface in the FRIGL companion.
+
+Title:
+
+**Choose your AI**
+
+Description:
+
+Select an AI application installed on your computer to connect it to Roblox Studio.
+
+Show detected applications in a clean list.
+
+Each application should have:
+
+- Application name.
+- Official icon where available.
+- Detection status.
+- Integration support status.
+- Connect button.
+- Information about required setup.
+
+Example layout:
+
+CLAUDE DESKTOP
+Installed
+MCP supported
+[Connect]
+
+CHATGPT DESKTOP
+Installed
+Integration availability depends on supported desktop capabilities
+[Details]
+
+OPENCODE
+Installed
+MCP supported
+[Connect]
+
+CURSOR
+Not detected
+[Unavailable]
+
+These statuses must come from actual detection and compatibility checks, not hardcoded assumptions.
+
+When the user clicks Connect:
+
+- Automatically configure the supported integration.
+- Validate the connection.
+- Show progress.
+- Show success or a useful error.
+- Allow the user to retry.
+
+Success state:
+
+**You're connected.**
+
+Your AI can now access your Roblox Studio project through FRIGL.
+
+Do not show fake connection success.
+
+---
+
+# 6. ROBLOX STUDIO PLUGIN
+
+Build the actual FRIGL Roblox Studio plugin.
+
+The plugin is essential.
+
+It must be a real Roblox Studio plugin, not a website mockup or a normal LocalScript.
+
+Use Roblox Studio's supported plugin APIs and Luau.
+
+Create a polished dockable Studio widget.
+
+## Plugin identity
+
+Name: FRIGL
+
+Toolbar button: FRIGL
+
+The plugin should use a dark interface consistent with the FRIGL brand.
+
+## Main plugin interface
+
+Header:
+
+FRIGL
+
+Subtitle:
+
+AI CONNECTION FOR ROBLOX STUDIO
+
+Connection indicator:
+
+- Connected.
+- Disconnected.
+- Connecting.
+- Error.
+
+Display:
+
+- Selected AI.
+- Local companion status.
+- Current Studio session status.
+- Current project name.
+- Last successful communication.
+
+Main actions:
+
+- Connect.
+- Disconnect.
+- Reconnect.
+- Test connection.
+- Open FRIGL companion.
+- View permissions.
+- View activity.
+
+The plugin should automatically attempt to discover the local companion.
+
+Use a secure localhost communication mechanism.
+
+Do not require the user to manually enter an IP address or port.
+
+Do not hardcode an insecure shared secret.
+
+Implement an explicit pairing process between the companion and plugin.
+
+## Plugin installation
+
+Provide an actual Roblox Studio plugin installation workflow.
+
+The website should provide a downloadable plugin package where possible.
+
+Also investigate whether FRIGL can be distributed through Roblox's supported plugin distribution process.
+
+Do not pretend a plugin has been published to the Creator Store if it has not.
+
+---
+
+# 7. ROBLOX PROJECT INSPECTION
+
+The selected AI must be able to understand the currently open Roblox Studio project.
+
+Implement a set of real tools that expose relevant Studio information.
+
+The AI should be able to inspect:
+
+### Explorer
+
+- Workspace.
+- ReplicatedStorage.
+- ServerStorage.
+- ServerScriptService.
+- StarterGui.
+- StarterPlayer.
+- StarterPack.
+- Lighting.
+- SoundService.
+- Teams.
+- Other relevant services.
+
+### Instances
+
+For each relevant instance, expose:
+
+- Name.
+- ClassName.
+- Parent.
+- Full path.
+- Attributes.
+- Relevant properties.
+- Child hierarchy.
+
+### Scripts
+
+Allow the AI to:
+
+- Find scripts.
+- Read source code.
+- Search script contents.
+- Identify relationships between scripts.
+- Inspect module dependencies.
+- Find potential errors.
+- Understand RemoteEvents and RemoteFunctions.
+- Understand client/server architecture.
+
+Support:
+
+- Script.
+- LocalScript.
+- ModuleScript.
+
+Respect Roblox Studio API limitations.
+
+Never pretend the AI can access properties or source code that the plugin cannot actually retrieve.
+
+### User interface
+
+Allow the AI to inspect:
+
+- ScreenGui.
+- Frame.
+- TextLabel.
+- TextButton.
+- ImageLabel.
+- ImageButton.
+- ScrollingFrame.
+- UIListLayout.
+- UIGridLayout.
+- UIStroke.
+- UICorner.
+- UIGradient.
+- Other UI components.
+
+Expose hierarchy, properties, layout, sizing, positioning, colors, and relevant styling information.
+
+### Game systems
+
+Help the AI understand:
+
+- Game modes.
+- Player systems.
+- Data systems.
+- Inventory systems.
+- Shop systems.
+- Combat systems.
+- Round systems.
+- Matchmaking.
+- Teleportation.
+- Saving and loading.
+- UI navigation.
+- Networking.
+- Game progression.
+
+Do not assume every game contains these systems.
+
+The AI must infer the actual game structure from inspection.
+
+---
+
+# 8. ROBLOX DEVELOPMENT TOOLS
+
+Create a robust tool system that allows supported AI clients to interact with Roblox Studio.
+
+Implement real tools, not placeholder functions.
+
+Use clear tool names and descriptions.
+
+Organize them into categories.
+
+## Project inspection
+
+- get_project_info
+- get_project_hierarchy
+- get_instance_info
+- search_instances
+- get_instance_children
+- get_project_services
+- get_project_summary
+- inspect_game_architecture
+
+## Script tools
+
+- list_scripts
+- read_script
+- search_scripts
+- create_script
+- update_script
+- create_module_script
+- inspect_script_dependencies
+- find_script_references
+- inspect_output_errors
+
+## Instance tools
+
+- create_instance
+- delete_instance
+- rename_instance
+- move_instance
+- clone_instance
+- set_instance_property
+- get_instance_properties
+- set_instance_attribute
+- get_instance_attributes
+
+## UI tools
+
+- inspect_ui
+- create_screen_gui
+- create_frame
+- create_text_label
+- create_text_button
+- create_image_label
+- create_scrolling_frame
+- set_ui_properties
+- create_ui_layout
+- inspect_ui_hierarchy
+
+## Testing tools
+
+- start_playtest
+- stop_playtest
+- inspect_playtest_state
+- read_output
+- inspect_errors
+- inspect_warnings
+
+Only implement operations that can genuinely be performed through supported Roblox Studio APIs.
+
+For tools that cannot be implemented, document the limitation.
+
+## Asset tools
+
+Investigate supported Roblox Studio asset workflows.
+
+Allow the AI to:
+
+- Inspect existing assets.
+- Create supported objects.
+- Import supported local files.
+- Organize assets.
+- Help configure asset properties.
+
+Do not claim arbitrary asset installation works unless it has actually been implemented and tested.
+
+---
+
+# 9. FILE INSTALLATION AND MANAGEMENT
+
+A major FRIGL feature is allowing AI applications to install and manage project files.
+
+The user should be able to ask their AI:
+
+"Install this system into my game."
+
+The AI should be able to use FRIGL to:
+
+1. Inspect the current project.
+2. Determine where files belong.
+3. Prepare the required files.
+4. Create the necessary Roblox instances.
+5. Insert supported scripts.
+6. Organize the resulting hierarchy.
+7. Verify that the installation succeeded.
+
+Support file types and formats that can safely be translated into Roblox Studio objects or imported through supported APIs.
+
+Examples:
+
+- Luau source files.
+- ModuleScripts.
+- Scripts.
+- LocalScripts.
+- JSON data files where relevant.
+- Supported images and other importable assets.
+
+Do not promise that every arbitrary computer file can be inserted into Roblox Studio.
+
+Use a staging system for file installation.
+
+Before installing:
+
+- Show the planned changes.
+- Show which instances will be created.
+- Show which scripts will be updated.
+- Show which files will be imported.
+- Identify conflicts.
+
+Require user approval before applying destructive or potentially disruptive changes.
+
+Never overwrite important existing scripts without a clear confirmation.
+
+---
+
+# 10. SAFETY AND PERMISSIONS
+
+FRIGL must not give AI unrestricted access to the user's computer.
+
+The local companion should only expose the specific capabilities required for the Roblox integration.
+
+Implement permission categories:
+
+### Read access
+
+- Inspect project.
+- Read scripts.
+- Read hierarchy.
+- Inspect properties.
+- Read output.
+
+### Write access
+
+- Create scripts.
+- Update scripts.
+- Create instances.
+- Change properties.
+- Organize project objects.
+
+### Sensitive actions
+
+Require explicit confirmation for:
+
+- Deleting instances.
+- Replacing existing scripts.
+- Large-scale project modifications.
+- Installing many files.
+- Publishing experiences.
+- Actions that could destroy or significantly alter project work.
+
+Publishing must never happen automatically.
+
+Allow users to disable write access entirely.
+
+Provide an activity log showing:
+
+- Which AI requested an action.
+- What tool was used.
+- What was changed.
+- When it happened.
+- Whether the user approved it.
+- Whether the operation succeeded.
+
+Do not expose arbitrary shell execution as an AI tool.
+
+Do not expose unrestricted filesystem access.
+
+Do not create a hidden remote-control system.
+
+---
+
+# 11. LOCAL COMMUNICATION ARCHITECTURE
+
+Design a reliable communication system.
+
+The preferred architecture is:
+
+AI CLIENT
+   |
+   | MCP or supported client integration
+   |
+FRIGL LOCAL COMPANION
+   |
+   | Authenticated local communication
+   |
+FRIGL STUDIO PLUGIN
+   |
+   | Roblox Studio plugin APIs
+   |
+ROBLOX STUDIO
+
+The local companion should:
+
+- Start the local server.
+- Manage connections.
+- Pair with the Studio plugin.
+- Authenticate local requests.
+- Validate messages.
+- Handle timeouts.
+- Handle reconnects.
+- Log errors.
+- Avoid unnecessary polling.
+- Prevent unauthorized external access.
+
+Use loopback-only networking where possible.
+
+Do not expose the local bridge to the public internet.
+
+Use secure pairing credentials generated locally.
+
+Do not hardcode secrets into the plugin source.
+
+The system should work without an external cloud backend for normal local development operations.
+
+The website should not need to be open after installation.
+
+---
+
+# 12. CONNECTION EXPERIENCE
+
+The entire connection process must be beginner-friendly.
+
+Expected user journey:
+
+1. User visits FRIGL website.
+2. User clicks Download FRIGL.
+3. User installs the companion.
+4. User installs the Roblox Studio plugin.
+5. User opens Roblox Studio.
+6. FRIGL detects the Studio session.
+7. FRIGL detects installed AI applications.
+8. User selects an AI application.
+9. FRIGL configures the supported integration.
+10. User restarts the AI application if necessary.
+11. User opens their AI application.
+12. User can use FRIGL tools.
+
+No manually written JSON.
+
+No terminal commands.
+
+No API keys.
+
+No manually configured ports.
+
+No manually configured environment variables.
+
+If an unavoidable step exists because of an application limitation, explain it clearly and make it as simple as possible.
+
+---
+
+# 13. ERROR HANDLING
+
+Create a proper diagnostics system.
+
+Examples:
+
+### Roblox Studio not detected
+
+"Roblox Studio isn't running. Open Roblox Studio and try again."
+
+### Companion unavailable
+
+"FRIGL Companion isn't running. Start FRIGL to reconnect."
+
+### AI integration unavailable
+
+"This AI application doesn't currently support the required integration."
+
+### Connection failed
+
+"FRIGL couldn't establish a connection. Check that the companion and Studio plugin are running."
+
+### Configuration failed
+
+"FRIGL couldn't configure this AI application automatically. Your existing settings have been preserved."
+
+Include:
+
+- Retry buttons.
+- Copy diagnostic report.
+- Open logs.
+- Connection test.
+- Clear troubleshooting instructions.
+
+Never display fake success messages.
+
+---
+
+# 14. PERFORMANCE
+
+FRIGL should be lightweight.
+
+The target user may have an older computer.
+
+Prioritize:
+
+- Low RAM usage.
+- Low CPU usage.
+- Efficient local communication.
+- Minimal background activity.
+- No unnecessary animations.
+- No constant full-project scanning.
+- Incremental project inspection.
+- Caching where appropriate.
+
+The Roblox Studio plugin should not continuously inspect the entire DataModel.
+
+Use on-demand inspection and incremental updates.
+
+Avoid blocking Studio's main thread with expensive operations.
+
+---
+
+# 15. TECHNOLOGY AND PROJECT STRUCTURE
+
+Choose a practical architecture that can actually be developed, tested, and distributed.
+
+Suggested structure:
+
+FRIGL/
+│
+├── website/
+│   ├── src/
+│   ├── components/
+│   ├── pages/
+│   └── public/
+│
+├── companion/
+│   ├── src/
+│   ├── detection/
+│   ├── adapters/
+│   ├── connection/
+│   ├── security/
+│   └── diagnostics/
+│
+├── roblox-plugin/
+│   ├── src/
+│   ├── ui/
+│   ├── tools/
+│   ├── communication/
+│   └── permissions/
+│
+├── shared/
+│   ├── protocols/
+│   ├── schemas/
+│   └── types/
+│
+├── installer/
+│
+└── documentation/
+
+Use TypeScript where appropriate for the website and companion.
+
+Use Luau for the Roblox Studio plugin.
+
+Use a suitable desktop packaging solution for Windows.
+
+The architecture must be modular.
+
+Do not put the entire application in one giant component or file.
+
+Create reusable components and clearly separated services.
+
+---
+
+# 16. DEVELOPMENT PHASES
+
+Do not attempt to fake the entire product in one pass.
+
+Build it in real, verifiable phases.
+
+## PHASE 1 — Website
+
+Build the complete FRIGL website.
+
+Implement all pages and responsive layouts.
+
+Make the download section ready for real installer packages.
+
+## PHASE 2 — Local companion foundation
+
+Build the Windows companion.
+
+Implement:
+
+- Application detection.
+- Roblox Studio detection.
+- Local server.
+- Connection status.
+- Diagnostics.
+- Pairing.
+
+## PHASE 3 — Roblox Studio plugin
+
+Build the real plugin.
+
+Implement:
+
+- Toolbar button.
+- Dockable widget.
+- Connection management.
+- Local companion discovery.
+- Pairing.
+- Status display.
+
+## PHASE 4 — AI integration
+
+Implement the MCP server and application adapters.
+
+Start with the most straightforward officially supported integration.
+
+Prioritize Claude Desktop and OpenCode, but verify their actual configuration mechanisms.
+
+Do not hardcode support for applications without verifying their integration capabilities.
+
+## PHASE 5 — Roblox tools
+
+Implement actual project inspection tools.
+
+Then implement script editing, instance creation, UI creation, and file installation.
+
+## PHASE 6 — Security
+
+Implement permissions, approval workflows, activity logs, and secure local communication.
+
+## PHASE 7 — Installer and distribution
+
+Create the actual Windows installer.
+
+Package the companion and plugin distribution process.
+
+Create a clean first-run setup experience.
+
+## PHASE 8 — Testing
+
+Test the entire workflow.
+
+Do not call the product finished until the following works:
+
+- Install FRIGL.
+- Detect Roblox Studio.
+- Detect supported AI clients.
+- Select an AI.
+- Configure the integration.
+- Establish the connection.
+- Inspect a real Roblox project.
+- Read a real script.
+- Create a test script.
+- Update a test script.
+- Verify the changes in Roblox Studio.
+- Disconnect and reconnect.
+
+---
+
+# 17. GOOGLE AI STUDIO DEVELOPMENT INSTRUCTIONS
+
+You are building this project inside Google AI Studio.
+
+First, inspect the capabilities of the current environment.
+
+Determine which parts can be implemented directly in the generated web application and which require a separately packaged local companion or Roblox plugin.
+
+Do not pretend a browser-only website can inspect installed Windows applications or directly control Roblox Studio.
+
+Do not fake local application detection using hardcoded data.
+
+Do not simulate successful MCP connections.
+
+Do not make buttons that only change their labels without performing their intended actions.
+
+If the environment cannot generate a Windows installer directly, build the companion source code and its packaging configuration so it can be packaged separately.
+
+If the environment cannot generate or test Roblox plugin binaries, create the actual Luau plugin source and a reliable build process.
+
+Use real documented APIs.
+
+Verify the current Roblox Studio plugin API and MCP integration requirements before implementing the integration.
+
+Keep the application architecture compatible with future expansion.
+
+---
+
+# 18. CODE QUALITY REQUIREMENTS
+
+- Write real implementation code.
+- Avoid placeholder functionality.
+- Avoid unnecessary dependencies.
+- Handle errors properly.
+- Validate inputs.
+- Use typed interfaces.
+- Keep components modular.
+- Use reusable UI components.
+- Write clear documentation.
+- Do not leave unfinished buttons.
+- Do not invent successful test results.
+- Do not hide technical limitations.
+- Do not use fake AI detection.
+- Do not use fake project data in the real connection workflow.
+- Do not expose credentials.
+- Do not require API keys.
+
+If something cannot be implemented yet, identify the missing dependency and build the surrounding architecture correctly.
+
+---
+
+# 19. FINAL PRODUCT EXPERIENCE
+
+Imagine a beginner who has never used MCP.
+
+They visit FRIGL.
+
+They see:
+
+# FRIGL
+
+**Your AI. Your Roblox Studio. One connection.**
+
+[ DOWNLOAD FRIGL ]
+
+They install it.
+
+They open Roblox Studio.
+
+The FRIGL plugin appears.
+
+They open the companion.
+
+It detects:
+
+CLAUDE DESKTOP — INSTALLED
+
+OPENCODE — INSTALLED
+
+CHATGPT DESKTOP — INSTALLED
+
+They select Claude Desktop.
+
+FRIGL automatically configures the supported integration.
+
+They open Claude Desktop.
+
+They ask:
+
+"Inspect my entire Roblox game and explain how everything works."
+
+Claude uses FRIGL tools to inspect the actual Studio project.
+
+Then they ask:
+
+"Build a complete inventory system and install everything into the right folders."
+
+Claude inspects the project, prepares the changes, asks for approval where necessary, and applies the changes through FRIGL.
+
+The user never had to manually configure MCP.
+
+That's the experience.
+
+---
+
+# FINAL INSTRUCTION
+
+Build **FRIGL**, not a demonstration of FRIGL.
+
+Prioritize a working end-to-end connection over decorative features.
+
+The website, desktop companion, AI adapters, and Roblox Studio plugin must be treated as parts of one coherent product.
+
+Be honest about technical limitations.
+
+Make the simplest possible experience for the user while maintaining real functionality, security, and reliability.
+
+The ultimate goal:
+
+**Anyone should be able to connect an AI they already use to Roblox Studio without knowing what MCP, localhost, JSON, or configuration files are.**
+
+FRIGL handles the complicated stuff.
+
+The user just chooses their AI and gets to building.

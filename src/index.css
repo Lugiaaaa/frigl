@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #090A0F;
+  --color-surface: #11131A;
+  --color-surface-raised: #161923;
+  --color-border-hairline: #232734;
+  --color-border-strong: #32384A;
+  --color-accent: #3B82F6;
+  --color-accent-hover: #2563EB;
+  --color-accent-violet: #7C3AED;
+  --color-accent-cyan: #22D3EE;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+}
+
+@layer base {
+  html {
+    background-color: #090A0F;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3B82F6;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid background for hero edge depth */
+.frigl-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Motion primitives — compositor-only (transform + opacity) */
+@keyframes frigl-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes frigl-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes frigl-signal-travel {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 220%, 0);
+  }
+}
+
+@keyframes frigl-image-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-frigl-page {
+  animation: frigl-page-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-frigl-enter {
+  animation: frigl-fade-up 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-frigl-image {
+  animation: frigl-image-settle 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.frigl-delay-1 { animation-delay: 60ms; }
+.frigl-delay-2 { animation-delay: 120ms; }
+.frigl-delay-3 { animation-delay: 180ms; }
+.frigl-delay-4 { animation-delay: 240ms; }
+.frigl-delay-5 { animation-delay: 300ms; }
+
+.frigl-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.frigl-card-hover:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: #32384A;
+}
+
+.frigl-signal-dot {
+  animation: frigl-signal-travel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Scroll reveal helper */
+.frigl-reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.frigl-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Clean custom dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090A0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #232734;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #32384A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .frigl-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

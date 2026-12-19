@@ -1,0 +1,18 @@
+{
+  "name": "@frigl/companion",
+  "version": "0.1.0-dev",
+  "description": "FRIGL local companion daemon and MCP stdio bridge for Roblox Studio.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "frigl-companion": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "mcp": "node dist/mcp/mcpServer.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
